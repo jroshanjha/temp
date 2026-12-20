@@ -1,0 +1,61 @@
+Designing a database schema for an online store involves identifying the entities (such as products, customers, orders, etc.) and their relationships.
+Here's a simplified example of a database schema for an online super store:
+Entities🏆 (Means Database Table Name)
+1. Customers
+2. Products
+3. Orders
+4. Order Items (to represent individual products within an order)
+5. Employees or Students 
+
+Attributes for each entity
+1. Customers😋
+   - customer_id (Primary Key)
+   - first_name
+   - last_name
+   - email
+   - password (hashed and salted) for security....
+   - shipping_address
+   - billing_address
+
+2. Products💯
+   - product_id (Primary Key)
+   - name
+   - description
+   - price
+   - stock_quantity
+   - category
+   - image_url
+
+3. Orders🏆
+   - order_id (Primary Key)
+   - customer_id (Foreign Key referencing Customers)
+   - order_date
+   - status (e.g., processing, shipped, delivered)
+   - total_amount
+
+4. Order Items📍
+   - order_item_id (Primary Key)
+   - order_id (Foreign Key referencing Orders)
+   - product_id (Foreign Key referencing Products)
+   - quantity
+   - item_price (in case the product price changes)
+
+   5. Employees 👨‍💻
+   - stusent_id (Primary Key)
+   - first_name
+   - email
+   - DOB
+   - Position
+   - Address with Pincode
+
+Database Relationships:
+--One-to-Many relationship between Customers and Orders: 🌻
+--Each customer can have multiple orders, but each order belongs to one customer.
+
+-- One-to-Many relationship between Orders and Order Items: 📌
+ -- Each order can have multiple order items, representing the products in the order.
+
+- One-to-Many relationship between Products and Order Items:😁
+ --Each product can be a part of multiple order items, but each order item belongs to one product.
+-- You can try One-one or One-many relationships between Employees and Projects.
+This database schema allows you to manage customer information, products, orders, Employees or Students tables and their associated items.

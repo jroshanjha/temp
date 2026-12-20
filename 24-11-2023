@@ -1,0 +1,94 @@
+what is Sql ?
+
+SQL stands for Structured Query Language. It is a domain-specific language used to communicate and manipulate databases. 
+
+It provides a standardized way to interact with databases, enabling users to create, retrieve, update, and delete data.
+
+SQL (Structured Query Language) is a standard programming language used to manage relational databases and perform various operations on the data in them. Here are some key points about SQL:
+
+SQL is a declarative language - This means you specify what data you want to retrieve, filter, insert etc. but not how to retrieve it. The database figures out the most efficient way to execute the query.
+
+It is used to perform CRUD operations - CRUD stands for Create, Read, Update and Delete. SQL commands like INSERT, SELECT, UPDATE, DELETE are used for this.
+
+Works with relational database management systems (RDBMS) - Popular ones being Oracle, MySQL, Microsoft SQL Server, PostgreSQL etc. The data is stored in database objects called tables consisting of rows and columns.
+
+Some common SQL statements:
+SELECT - retrieve data from database
+INSERT - insert data into database
+UPDATE - update existing data in database
+DELETE - delete records from database
+CREATE - create database objects like tables, indexes etc
+ALTER - alter/modify database objects
+DROP - delete objects from database
+
+
+
+1. It is the standard language for interacting with relational databases.
+
+Relational databases are the most widely used type of database, and SQL is the standard language for interacting with them. This means that SQL is a skill that is in demand by a wide range of employers.
+
+2. It is a powerful tool for data analysis and manipulation.
+
+SQL can be used to perform a wide variety of tasks on data, including:
+
+Creating and retrieving data
+Updating and deleting data
+Joining tables together
+Creating and managing indexes
+Optimizing database performance
+This makes SQL an essential tool for data analysts, data scientists, and anyone who works with data on a regular basis.
+
+3. It is a versatile language that can be used with a variety of tools and technologies.
+
+SQL can be used with a wide variety of tools and technologies, including:
+
+Database management systems (DBMSs)
+Data warehouses
+Business intelligence (BI) tools
+Data visualization tools
+This makes SQL a versatile language that can be used to solve a wide range of data-related problems.
+
+4. It is a relatively easy language to learn.
+
+SQL is a relatively easy language to learn, especially for people who have some programming experience. There are many resources available online and in libraries that can help you learn SQL.
+
+Summeries:- 
+
+1. SQL is domain - spefic language.
+
+2. SQL is declaration language (what to do ) 
+
+3. DDL, 
+
+DML , DCL, TCL , DQL 
+
+4. Keys and Constraints , Exit/Not exist 
+
+5. Operators , Clause ( distinct, order by , group by , having ) 
+
+6. Aggregate Functions 
+
+7. Joins( reationship between table ) and Nested Queries 
+
+8. Trigger or Procedural ( PLSQL) what to do , how to do
+
+9. Update , Retrieve, Insertion, Deleteion 
+
+
+There are several types of SQL queries, such as:
+
+SELECT: Used to retrieve data from one or more tables in a database.
+
+INSERT: Used to add new data into a table.
+
+UPDATE: Used to modify existing data in a table.
+
+DELETE: Used to remove data from a table.
+
+CREATE: Used to create new databases, tables, and indexes.
+
+ALTER: Used to modify the structure of existing databases, tables, and indexes.
+
+DROP: Used to delete databases, tables, and indexes.
+
+TRUNCATE: Used to remove all data from a table, effectively emptying the table

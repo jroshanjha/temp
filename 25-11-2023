@@ -1,0 +1,227 @@
+
+Read, Update , Delete , where
+
+.............alliases
+
+operations 
+
+Arithmetic Operators:
++ (Addition)
+- (Subtraction)
+* (Multiplication)
+/ (Division)
+% (Modulo)
+
+SELECT salary * 1.1 AS increased_salary
+FROM employees;
+
+2. Comparison Operators:
+= (Equal to)
+<> or != (Not equal to)
+< (Less than)
+> (Greater than)
+<= (Less than or equal to)
+>= (Greater than or equal to)
+
+SELECT * FROM products WHERE price > 100;
+
+3. Logical Operators:
+AND (Logical AND)
+OR (Logical OR)
+NOT (Logical NOT)
+
+SELECT * FROM orders WHERE (status = 'Shipped' AND total_amount > 500) OR (status = 'Pending');
+
+
+<!-- 4. Concatenation Operator:
+|| (String concatenation in some databases, e.g., Oracle)
+
+SELECT first_name || ' ' || last_name AS full_name FROM employees;
+
+select (firstname=' ,'+lastname) as name from student_info; -->
+
+5. IN Operator:
+Used to check if a value matches any value in a list.
+
+SELECT * FROM products WHERE category_id IN (1, 2, 3);
+
+6. LIKE Operator: like is wildcard '% %' '_%', 'h%i', 
+Used in a WHERE clause to search for a specified pattern in a column.
+
+SELECT * FROM employees WHERE last_name LIKE 'S%';
+
+7. IS NULL / IS NOT NULL:
+Used to check if a value is (or is not) NULL.
+
+SELECT * FROM customers WHERE email IS NULL;
+
+8. BETWEEN Operator:
+
+SELECT * FROM orders WHERE order_date BETWEEN '2023-01-01' AND '2023-01-31';
+
+ORDER BY Clause:
+
+Group By Clause:  (Distinct) 
+
+SELECT department, AVG(salary) AS avg_salary
+FROM employees
+GROUP BY department
+HAVING AVG(salary) > 50000;
+
+
+10.  in or not in and 
+
+11.  
+
+select * from a 
+union 
+select * from b 
+
+select * from a 
+interset
+select * from b 
+
+select * from a 
+except
+select * from b 
+
+
+joins:-
+
+INNER JOIN , LEFT JOIN , RIGHT JOIN , Self Join
+FULL JOIN (left join Union right join) 
+
+Natural Join :- unique column between two two table but 
+inner join duplicate column field values show ..
+
+# Nested Queries................
+Nested Queries are SQL queries which have an outer query and inner subquery. The subquery is 
+a query within another query such as select , insert, update or delete.
+
+
+Functions:- 
+
+1. Aggregate function:- avg,max,min,sum,count
+
+2. string function:- 
+SELECT CONCAT(first_name, ' ', last_name) AS full_name FROM employees;
+Length, lower,uppper, trim, ltrim , rtrim, reverse, replace,left ,right,
+
+SELECT SUBSTRING('Hello, World!', 1, 5) AS extracted_string;
+
+SELECT REPLACE('Hello, World!', 'World', 'SQL') AS replaced_string;
+
+UPDATE employees
+SET job_title = REPLACE(job_title, 'Manager', 'Supervisor')
+WHERE department = 'IT';
+
+
+-- MySQL
+SELECT CHAR(65) AS character;
+
+-- SQL Server
+SELECT CHAR(65) AS character;
+
+-- PostgreSQL
+SELECT CHR(65) AS character;
+
+
+3. Date and Time Functions:
+
+SELECT NOW() AS current_datetime FROM dual;
+
+SELECT DATE_FORMAT(order_date, '%Y-%m-%d') AS formatted_date FROM orders;
+
+SELECT DATEDIFF('2023-01-31', '2023-01-01') AS date_difference;
+
+SELECT DATE_ADD('2023-01-01', INTERVAL 1 MONTH);
+
+-- Returns: 2023-02-01
+
+SELECT DATE_ADD(NOW(), INTERVAL 2 YEARS); 
+
+-- Adds 2 years to the current date/time
+
+SELECT DATE_ADD('2023-01-30', INTERVAL 1 WEEK);
+
+-- Returns: 2023-02-06
+
+NOW(): Returns the current date and time
+DATE(): Extracts the date part from a date and time value
+TIME(): Extracts the time part from a date and time value
+YEAR(): Extracts the year from a date value
+MONTH(): Extracts the month from a date value
+DAY(): Extracts the day from a date value
+
+
+4. Mathematical Functions:
+abs,rand,exp,round,floor,sign,sqrt,ceiling,square,powerful
+
+SELECT ABS(-10) AS absolute_value;
+
+SELECT ROUND(3.14159, 2) AS rounded_value;
+
+SELECT SQRT(25) AS square_root;
+
+SELECT 10 + 5 AS sum, 10 - 5 AS difference, 10 * 5 AS product, 10 / 5 AS quotient, 10 % 3 AS remainder;
+
+SELECT ROUND(3.14159, 2) AS rounded_value; -- Rounds to 2 decimal places
+
+
+SELECT RAND() AS random_number;
+
+5. Conditional Functions:
+
+SELECT
+    product_name,
+    CASE
+        WHEN price > 100 THEN 'Expensive'
+        WHEN price > 50 THEN 'Moderate'
+        ELSE 'Affordable'
+    END AS price_category
+FROM products;
+
+SELECT name, age, IF(age >= 18, 'Adult', 'Child') AS age_group
+FROM customers;
+
+SELECT name, purchase_amount,
+    CASE
+        WHEN purchase_amount < 100 THEN 'Bronze'
+        WHEN purchase_amount < 500 THEN 'Silver'
+        WHEN purchase_amount < 1000 THEN 'Gold'
+        ELSE 'Platinum'
+    END AS tier
+FROM customers;
+
+SELECT OrderID, Quantity,
+  CASE
+    WHEN Quantity > 30 THEN 'High'
+    WHEN Quantity > 10 THEN 'Medium'
+    ELSE 'Low'
+  END AS QuantityLevel
+FROM OrderDetails;
+
+
+SELECT
+    product_name,
+    COALESCE(discounted_price, price) AS final_price
+FROM products;
+
+
+SELECT
+    product_name,
+    NULLIF(stock_quantity, 0) AS available_stock
+FROM products;
+
+SELECT
+    product_name,
+    IFNULL(discounted_price, price) AS final_price
+FROM products;
+
+
+SELECT COALESCE(nullif(Value1, 0), Value2, Value3)
+FROM Table;
+
+
+SELECT OrderID, IFNULL(ShipDate, 'Awaiting Shipment') AS ShipDate 
+FROM Orders;
