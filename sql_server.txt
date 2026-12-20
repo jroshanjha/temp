@@ -1,0 +1,1032 @@
+
+A database Management System (DBMS) is a software that is used to manage the Database.
+
+
+Types of DBMS:-
+
+Hierarchical DBMS 
+Relational DBMS 
+Network DBMS 
+Object-oriented DBMS 
+Distributed DBMS
+
+SQL  
+. A standardized programming language which is used for managing relational databases.
+. with SQL,you can modify database , add, update or delete rows of data, retrieve subsets of 
+information from a database and any more.
+. Relational Database like MySQL Databases ,oracle, My SQL Server, sybase etc use SQL.
+
+.Queries and other SQL operations are written as statements examples.. 
+SELECT, INSERT, ADD , UPDATE, DELETE , CREATE, ALTER , TRUNCATE.
+
+SQL SERVER
+. Microsoft SQL server is a relational database management system. 
+. Supports the structured query language and comes with its own implementation of the 
+  SQL language which is the transact-sql(t-sql).
+. An integrated Environment to handled SQL databases, which is the SQL server management 
+   studio.
+.
+
+Key Components of SQL Server are:- 
+
+Database Engine:
+SQL Server 
+SQL Server Agent 
+SQL Server Browser 
+SQL Server Full-Text Search 
+SQL Server VSS Writer 
+SQL Server Analysis Services(SSAS)
+SQL Server Reporting Services (SSRS)
+SQL Server Integration Services (SSIS)
+
+
+Features of SQL Server:
+User Experience 
+Availability 
+Performance 
+Analytics 
+Security 
+Business Intelligence 
+
+
+Install sql server -> connect to sql server using SSMS -> Access Database Engine 
+
+DDL , DML , DCL , TCL . 
+
+sql server data types:
+
+create database, create table 
+
+drop table , drop database 
+'alter table A drop column col1 
+alter table A add dob date 
+alter table A alter column DOB datetime.
+alter table A drop column DOB
+
+truncate table A 
+
+sp_rename 't1' , 't2' 
+
+Candidate key , Super key , Primary key , Alternate key , Foreign key
+
+constraints in database 
+not null , unique , check , default , index 
+
+0 or NOT NULL are same 
+
+alter table A alter column col int not null
+
+..................
+constraints us_table unique(id,phone_number)
+
+
+...................................
+...................................
+...................................
+alter table A  add unique(id)
+
+drop constraints us_table 
+
+.................
+check (col ='India')
+
+alter table A add check (col='india')
+
+add constraints check_col check ( col='india')
+
+ALTER TABLE employees
+ADD CONSTRAINT check_col CHECK (fees = 'india');
+
+drop constraints check_col
+...............
+phone default '9205734294'
+
+alter table A add default '9205734294' for phone
+
+add constraints default_col default '9205734294' for phone
+
+drop constraints default_col
+..............
+
+Create index index_col on A (colname)
+
+drop index A index_col 
+
+......................
+
+DML 
+
+SELECT * from 
+
+Update A set col_name ='abc' where id=1
+
+delete from A where id =1 
+
+#Merge 
+
+the merge statemenst is used performs the insert , update and delete operations on a specific
+table , where the source table is provided. 
+
+create table a1 
+create table a2 
+
+merge a1 target using a2 source on (target.id =source.id)
+
+when matched and target.name <> source.name or target.marks <> source.marks
+
+then 
+
+update set targfret.name = source.name , target.makrs = soruce.marks
+
+when not matched by target then 
+insert (id,name,marks) values ( source.id,soruce.name,source.makrs)
+
+when not matched by soruce then 
+delete;
+
+
+select col1,col2 from A;
+
+select top 3 * from A;
+
+select distinct city from A 
+
+select * from A order by col desc;
+
+select * from A order by col1, col2 desc;
+
+select * from A order by col1 asc , col2 desc;
+
+Aggregate Function:---   
+
+select count(id),col1,col2 from A group by col1;
+
+select id,name,count(city) from A group by Grouping sets ((id,name,city),(id),(name),(city))
+
+select count(id),city from A group by city having count(id) =1 order by count(id) desc;
+
+select * into backup from A;
+
+select col1 into backup from A where city ='pune';
+
+select col1 , count(city) from A group by cube(id) order by id;
+
+select col1 , count(city) from A group by rollup(id);
+
+select * from A order by marks offset 1 rows;
+
+select * from A order by marks offset 3 rows fetch next 2 rows only;
+
+select cus_id,avg(cost) from A group by cus_id;
+
+....................
+
+select 'colname' as colval , [11].[22].[33] from 
+(
+    select cus_id,cost from t2
+) as Aliases
+
+pivot(
+    avg(cost) for id in([11],[22],[33])
+) as pivotTable 
+
+create table testing (id int, aaa int, bbb int,ccc int)
+
+go 
+
+insert into t1 values(1,3,5,6);
+
+go 
+select * from t1
+
+.......................................
+
+select id,customer,product 
+
+from 
+(select id aaa,bbb,ccc from t1 )
+unpivoit 
+
+(product for customer in (aaa,bbb,ccc)) as example;
+
+go 
+
+.........
+
+operators 
+
+assignment(=) , arithmetic(+ ,-,*,/,%) , comparison(=,>,>=,<=,<>,!=,!<,!>), 
+
+bitwise(&,|,^,~),
+
+compound(+=,-=,*=,/=,%=,&=,^=,|=)
+
+
+
+
+scope resolution(::) 
+set(union,interset,except) , string(+,+=,%,[],[^],_),
+ 
+aggregate function(sum,max,min,count,avg,first,last)
+
+declare @var int =30;
+set @var /=16   %=16
+select @var as example
+
+select * from A where name like 'm%a';
+
+declare @exid hierarchyid;
+select @exid = hierarchyid::GetRot();
+
+print @exid.ToString();
+
+# stirng concatenate 
+select (firstname=' ,'+lastname) as name from student_info;
+
+.............................
+
+select * from a 
+union 
+select * from b 
+
+select * from a 
+interset
+select * from b 
+
+select * from a 
+except
+select * from b 
+
+
+# Nested Queries................
+Nested Queries are SQL queries which have an outer query and inner subquery. The subquery is 
+a query within another query such as select , insert, update or delete.
+
+select col1,col2 from employees where pincode in(select pincode from office where country='india');
+
+joins 
+
+left , right, self, inner join , full outer join 
+
+#store procedures
+
+store procedure are reusable units that encapsulate a specific business logic of the applications
+
+so,it is a group of sql statement and logic,compiled and stored together to perform a specific task.
+
+...........
+create procedure student_city @scity varchar(500)
+as 
+select * from student_info 
+where city = @scity 
+go 
+select * from student_info 
+exec student_city @scity ='noida';
+
+DCL (data control language...)
+
+create login sample1 with password ='jroshan'
+
+create user technology for login sample1 
+
+
+grant select on student_info to technology 
+
+revoke select on student_info to technology
+...............................................
+
+TCL( transaction control language )
+
+begin try 
+begin transaction 
+insert into new_table value(5,'jroshna',56)
+
+update new_table set s_name = 'tech_name'  where id = '5'
+
+update new_table set marks = '67' where id='5';
+
+commit transaction 
+
+print 'Transaction Completed'
+
+end try 
+
+begin catch 
+
+rollback transaction
+
+print 'transaction Unsuccessful and rolledback'
+
+End CATCH 
+
+select * from new_table 
+
+Exception Handling...............
+
+this claused is used to raised an exception and transfer the execution to a catch block of a try , catch construct...
+
+throw 5100,'recod does not exist.',1;
+
+begin try 
+select phone_num+name from student_info;
+end try
+begin catch 
+print 'not possible' 
+end catch 
+
+...............................................
+
+Where and , or, not, col_name is null,
+
+Aggregation functions..
+
+group by , order by , having cluused...
+
+in , between, alliases , not in , 
+
+like is wildcard '%%' '_%', 'h%i', 
+
+select case(loc)
+
+when 'abc' then 'xyz'
+when 'pqr' then 'lmn'
+else 'something ohter'
+end
+from emp;
+
+Normalization:-
+
+triggers:-
+
+create trigger sample_trigger 
+before insert 
+on student 
+for each row 
+set new.marks = new.marks + 6;
+
+insert into student(fname,lname,address,city,marks)
+values('jroshan','jha','hoshiyarpur','noida',2400);
+
+drop trigger sample_trigger;
+drop trigger calculate name;
+
+show triggers in tech;
+
+create trigger cal 
+after insert on 
+student 
+for each row 
+insert into final_marks values(new.marks);
+
+insert into student(fname,lname,address,city,marks)
+values('jroshan','jha','hoshiyarpur','noida',2400)
+
+joins:-
+
+INNER JOIN , LEFT JOIN , RIGHT JOIN , Self Join
+FULL JOIN (left join Union right join) 
+
+Natural Join :- unique column between two two table but 
+inner join duplicate column field values show ..
+
+Hash Join:- 
+
+Hash Joins are also a type of joins which are used 
+to join large tables or in an instance 
+
+where the user wants most of the joined table rows.
+
+--where the data is distributed across multiple nodes.
+In Hash Joins, one of the input relations is first
+hashed and then it is compared with another relation to produce the result set.
+--The hashed value can be any expression from either side.
+
+
+Sql Functions:- 
+
+1. Aggregate Functions
+
+2. Math Functions
+
+3. String Functions
+
+4. date & time functions
+
+5. Conversion Functions
+
+6. Logical Functions 
+
+Aggregate function:- avg,max,min,sum,count
+
+Math functions:-
+abs,rand,exp,round,floor,sign,sqrt,ceiling,square,powerful
+
+
+string function:- 
+trim , ltrim,rtrim,char,charindex,str,concat 
+replace,substring,format,left,right,reverse,
+upper,lower,len  
+
+SELECT SUBSTRING('Hello World', 1, 5) AS result;
+-- Output: Hello
+
+SELECT SUBSTRING('Hello World', 7, 5) AS result;
+-- Output: World
+
+SELECT SUBSTRING('Hello World', 1, 5) AS result;
+-- Output: Hello
+
+SELECT SUBSTR('Hello World', -5) AS result;
+-- Output: World
+
+Extracting area codes from phone numbers:
+SELECT 
+    phone_number,
+    SUBSTRING(phone_number, 1, 3) AS area_code
+FROM customers;
+
+Getting the first name from a full name:
+SELECT 
+    full_name,
+    SUBSTRING(full_name, 1, CHARINDEX(' ', full_name) - 1) AS first_name
+FROM employees;
+
+Masking part of an email address:
+SELECT 
+    email,
+    CONCAT(
+        SUBSTRING(email, 1, 2),
+        '***',
+        SUBSTRING(email, CHARINDEX('@', email), LEN(email))
+    ) AS masked_email
+FROM users;
+
+Extracting year from a date string:
+SELECT 
+    date_string,
+    SUBSTRING(date_string, 1, 4) AS year
+FROM orders
+WHERE SUBSTRING(date_string, 1, 4) = '2023';
+
+Using SUBSTRING in a WHERE clause:
+SELECT *
+FROM products
+WHERE SUBSTRING(product_code, 1, 2) = 'EL';
+
+SELECT SUBSTRING_INDEX('www.example.com', '.', 1) AS result;
+-- Output: www
+
+SELECT SUBSTRING_INDEX('www.example.com', '.', -1) AS result;
+-- Output: com
+
+SELECT SUBSTRING_INDEX('www.example.com', '.', 2) AS result;
+-- Output: www.example
+
+Extracting the last part of an email address:
+SELECT SUBSTRING_INDEX('user@example.com', '@', -1) AS domain;
+-- Output: example.com
+
+Getting the first two elements from a comma-separated list:
+SELECT SUBSTRING_INDEX('apple,orange,banana,grape', ',', 2) AS first_two;
+-- Output: apple,orange
+
+Extracting a filename from a file path:
+SELECT SUBSTRING_INDEX('/home/user/documents/file.txt', '/', -1) AS filename;
+-- Output: file.txt
+
+-- Get the username from an email address
+SELECT SUBSTRING_INDEX('user@example.com', '@', 1) AS username;
+-- Output: user
+
+-- Get the second-level domain
+SELECT SUBSTRING_INDEX(SUBSTRING_INDEX('www.example.co.uk', '.', -2), '.', 1) AS domain;
+-- Output: example
+
+Using in UPDATE statements:
+UPDATE users
+SET domain = SUBSTRING_INDEX(email, '@', -1)
+WHERE domain IS NULL;
+
+Parsing CSV-like data in a column:
+SELECT 
+    id,
+    SUBSTRING_INDEX(data, ',', 1) AS first_item,
+    SUBSTRING_INDEX(SUBSTRING_INDEX(data, ',', 2), ',', -1) AS second_item,
+    SUBSTRING_INDEX(data, ',', -1) AS last_item
+FROM 
+    csv_like_table;
+
+Extracting information from URLs:
+SELECT 
+    SUBSTRING_INDEX(url, '://', -1) AS domain_and_path,
+    SUBSTRING_INDEX(SUBSTRING_INDEX(url, '://', -1), '/', 1) AS domain
+FROM 
+    website_table;
+
+Getting the first N words from a sentence:
+SET @n = 3;
+SELECT 
+    SUBSTRING_INDEX('This is a sample sentence for demonstration', ' ', @n) AS first_n_words;
+-- Output: This is a
+
+Combining with GROUP_CONCAT:
+SELECT 
+    user_id,
+    GROUP_CONCAT(SUBSTRING_INDEX(file_path, '/', -1) ORDER BY upload_date DESC) AS recent_files
+FROM 
+    user_uploads
+GROUP BY 
+    user_id;
+
+PostgreSQL:- 
+
+SELECT SPLIT_PART('www.example.com', '.', 1) AS result;
+-- Equivalent to SUBSTRING_INDEX('www.example.com', '.', 1)
+
+SELECT SPLIT_PART('www.example.com', '.', -1) AS result;
+-- Equivalent to SUBSTRING_INDEX('www.example.com', '.', -1)
+
+SELECT SUBSTRING('Hello, MySQL!', 8);  -- Output: 'MySQL!'
+
+SELECT SUBSTRING('Hello, MySQL!', 8, 5);  -- Output: 'MySQL'
+
+SELECT SUBSTRING('Hello, MySQL!', -6);  -- Output: 'MySQL!'
+
+SELECT SUBSTRING('Hello, MySQL!', -6, 3);  -- Output: 'MyS'
+
+SELECT SUBSTRING(name, 1, LENGTH(name) - 1) FROM users;
+This query extracts all characters from the name column, except the last character
+
+SELECT SUBSTRING_INDEX('apple,orange,banana', ',', 1);  -- Output: 'apple'
+
+SELECT SUBSTRING_INDEX('apple,orange,banana', ',', 1);  -- Output: 'apple'
+
+SELECT SUBSTRING_INDEX('apple,orange,banana', ',', -2);  -- Output: 'orange,banana'
+
+
+SELECT SUBSTRING_INDEX('apple,banana,cherry', ',', 2);  -- Returns 'apple,banana'
+SELECT SUBSTRING_INDEX('apple,banana,cherry', ',', -2);  -- Returns 'banana,cherry'
+SELECT SUBSTRING_INDEX('apple banana', ' ', 1);  -- Returns 'apple'
+
+
+SELECT SUBSTRING(
+    SUBSTRING_INDEX('apple,orange,banana', ',', 2), 
+    LENGTH(SUBSTRING_INDEX('apple,orange,banana', ',', 1)) + 2
+);  -- Output: 'orange'
+
+SELECT LEFT('MySQL Database', 5);  -- Output: 'MySQL'
+
+SELECT RIGHT('MySQL Database', 8);  -- Output: 'Database'
+
+SELECT MID('MySQL Database', 6, 8);  -- Output: 'Database'
+
+SELECT IF(SUBSTRING(name, 1, 1) = 'A', 'Starts with A', 'Does not start with A') FROM users;
+
+SELECT 
+    CASE 
+        WHEN SUBSTRING(name, 1, 1) = 'A' THEN 'Starts with A' 
+        ELSE 'Does not start with A' 
+    END 
+FROM users;
+
+# find position and extract:- 
+
+SELECT SUBSTRING('Hello, world!', LOCATE('world', 'Hello, world!'));  -- Output: 'world!'
+
+# find and extract with length:- 
+
+SELECT SUBSTRING('Hello, world!', LOCATE('world', 'Hello, world!'), 5);  -- Output: 'world'
+
+SELECT SUBSTRING(name, 1, 3) FROM users WHERE name LIKE 'A%';
+
+
+Regular expressions (regex) in MySQL can be used for pattern matching, particularly with the REGEXP (or RLIKE, which is the same) operator.
+MySQL's regex support is somewhat limited compared to other environments, but it still provides a useful set of features.
+
+1. Basic Patterns
+1.1 . (dot) – Any Single Character
+
+SELECT 'abc' REGEXP 'a.c'; -- Returns 1 (True)
+SELECT 'a1c' REGEXP 'a.c'; -- Returns 1 (True)
+SELECT 'abbc' REGEXP 'a.c'; -- Returns 0 (False)
+
+1.2 ^ – Start of String
+Matches the pattern only if it’s at the start of the string.
+
+SELECT 'Hello World' REGEXP '^Hello'; -- Returns 1 (True)
+SELECT 'Well, Hello World' REGEXP '^Hello'; -- Returns 0 (False)
+
+1.3 $ – End of String
+
+SELECT 'Hello World' REGEXP 'World$'; -- Returns 1 (True)
+SELECT 'World is beautiful' REGEXP 'World$'; -- Returns 0 (False)
+
+2. Character Classes
+2.1 [abc] – Character Set
+Matches any character that is within the brackets.
+
+SELECT 'apple' REGEXP '[aeiou]'; -- Returns 1 (True, because 'a' is a vowel)
+SELECT 'grrr' REGEXP '[aeiou]'; -- Returns 0 (False, no vowels)
+
+2.2 [a-z] – Character Range
+Matches any character that is within the range of the brackets.
+
+SELECT 'abc123' REGEXP '[a-z]'; -- Returns 1 (True, contains lowercase letters)
+SELECT '12345' REGEXP '[a-z]'; -- Returns 0 (False)
+
+2.3 [^abc] – Negated Character Set
+Matches any character that is not within the brackets.
+
+SELECT 'abc' REGEXP '[^abc]'; -- Returns 0 (False, no other characters)
+SELECT 'abd' REGEXP '[^abc]'; -- Returns 1 (True, because 'd' is not in the set)
+
+Quantifiers
+3.1 * – 0 or More Occurrences
+Matches the preceding element 0 or more times.
+
+SELECT 'aaab' REGEXP 'a*b'; -- Returns 1 (True, because there are 3 'a's and then 'b')
+SELECT 'b' REGEXP 'a*b'; -- Returns 1 (True, 0 'a's followed by 'b')
+
+SELECT 'ab' REGEXP 'a*b'; -- Returns 1 (True, because there is ab 1 time ) 
+SELECT 'a' REGEXP 'a*b'; -- Returns 1 (True, because there is a one time )
+
+3.2 + – 1 or More Occurrences
+Matches the preceding element 1 or more times.
+SELECT 'aaab' REGEXP 'a+b'; -- Returns 1 (True, 3 'a's followed by 'b')
+SELECT 'b' REGEXP 'a+b'; -- Returns 0 (False, at least 1 'a' is required)
+SELECT 'ab' REGEXP 'a+b'; -- Returns 1 (True,  1 a's followed by 'b'
+
+3.3 ? – 0 or 1 Occurrence
+Matches 0 or 1 occurrence of the preceding element.
+SELECT 'ab' REGEXP 'a?b'; -- Returns 1 (True, because there a's followed by 'b') 
+SELECT 'b' REGEXP 'a?b'; -- Returns 1 (True, 0 'a's followed by 'b') 
+SELECT 'a' REGEXP 'a?b'; -- Returns 1 (True, because there 1 'a' s followed by 'b') 
+
+3.4 {n} – Exactly n Occurrences
+Matches exactly n occurrences of the preceding element.
+SELECT 'aaa' REGEXP 'a{3}'; -- Returns 1 (True, exactly 3 'a's)
+SELECT 'aa' REGEXP 'a{3}'; -- Returns 0 (False, fewer than 3 'a's)
+
+3.5 {n,} – n or More Occurrences
+Matches n or more occurrences of the preceding element.
+SELECT 'aaa' REGEXP 'a{2,}'; -- Returns 1 (True, 3 'a's which is >= 2)
+SELECT 'a' REGEXP 'a{2,}'; -- Returns 0 (False, fewer than 2 'a's)
+
+3.6 {n,m} – Between n and m Occurrences
+Matches between n and m occurrences of the preceding element.
+SELECT 'aaa' REGEXP 'a{2,3}'; -- Returns 1 (True, 3 'a's which is between 2 and 3)
+SELECT 'a' REGEXP 'a{2,3}'; -- Returns 0 (False, fewer than 2 'a's)
+
+4. Anchors
+4.1 ^ – Beginning of String
+Matches the start of the string.
+SELECT 'abc' REGEXP '^a'; -- Returns 1 ( True, 'a' is first starting position ) 
+SELECT 'Hello World' REGEXP '^H'; -- Returns 1 (True, string starts with 'H')
+SELECT 'World Hello' REGEXP '^H'; -- Returns 0 (False)
+
+4.2 $ – End of String
+Matches the end of the string
+SELECT 'abc' REGEXP 'c$'; -- Returns 1 ( True, 'c' is first starting position )
+
+
+5. Special Sequences
+5.1 \d – Digit
+Matches any digit (equivalent to [0-9]). MySQL doesn’t support \d natively, so you should use [0-9].
+SELECT '123' REGEXP '\d'; -- Returns 1 (True, because there is a not a string char ) 
+
+5.2 \w – Word Character
+Matches any alphanumeric character or underscore ([a-zA-Z0-9_]). MySQL doesn’t support \w natively, so use [a-zA-Z0-9_].
+SELECT 'hello_world123' REGEXP '[a-zA-Z0-9_]'; -- Returns 1 (True)
+
+5.3 \s – Whitespace
+Matches any whitespace character. MySQL doesn’t support \s natively, so use [[:space:]].
+
+SELECT 'Hello World' REGEXP '[[:space:]]'; -- Returns 1 (True, contains spaces)
+SELECT 'HelloWorld' REGEXP '[[:space:]]'; -- Returns 0 (False)
+
+
+5.4 \b – Word Boundary
+MySQL doesn’t support \b for word boundaries, but you can simulate word boundaries using the [^a-zA-Z0-9] or space delimiters.
+
+6. Alternation (OR Operator)
+6.1 | – OR
+Matches any of the alternatives separated by |.
+SELECT 'cat' REGEXP 'cat|dog'; -- Returns 1 (True, 'cat' matches)
+SELECT 'dog' REGEXP 'cat|dog'; -- Returns 1 (True, 'dog' matches)
+SELECT 'bird' REGEXP 'cat|dog'; -- Returns 0 (False, no match)
+
+
+7. Character Classes
+7.1 [:digit:] – Digit Class
+Matches any digit.
+SELECT '12345' REGEXP '[[:digit:]]'; -- Returns 1 (True, contains digits)
+SELECT 'abcde' REGEXP '[[:digit:]]'; -- Returns 0 (False)
+
+7.2 [:alpha:] – Alphabetic Class
+Matches any letter (both uppercase and lowercase).
+SELECT 'abcDEF' REGEXP '[[:alpha:]]'; -- Returns 1 (True, contains alphabetic characters)
+
+7.3 [:alnum:] – Alphanumeric Class
+Matches any letter or digit.
+SELECT 'abc123' REGEXP '[[:alnum:]]'; -- Returns 1 (True, contains alphanumeric characters)
+
+7.4 [:space:] – Whitespace Class
+Matches any whitespace character.
+SELECT 'Hello World' REGEXP '[[:space:]]'; -- Returns 1 (True, contains space)
+
+7.5 [:lower:] and [:upper:] – Lowercase and Uppercase Class
+Matches lowercase or uppercase characters, respectively.
+SELECT 'abc' REGEXP '[[:lower:]]'; -- Returns 1 (True, contains lowercase characters)
+SELECT 'ABC' REGEXP '[[:upper:]]'; -- Returns 1 (True, contains uppercase characters)
+
+8. Escaping Special Characters
+To match special characters like . or *, you need to escape them using \\.
+SELECT '1.23' REGEXP '1\\.23'; -- Returns 1 (True, contain 1.23 exactly match) 
+..................................................................
+..................................................................
+SELECT column_name
+FROM table_name
+WHERE column_name REGEXP '(^DIAB1[0-9]*|[^A-Za-z]DIAB1[0-9]*[^A-Za-z]|[^A-Za-z]DIAB1[0-9]*$|^DIAB1[0-9]*[^A-Za-z])';
+
+-- Explanation of the regex parts:
+-- ^DIAB1[0-9]*                : Matches DIAB1 at the start, optionally followed by numbers
+-- [^A-Za-z]DIAB1[0-9]*[^A-Za-z] : Matches DIAB1 in the middle, not preceded or followed by letters
+-- [^A-Za-z]DIAB1[0-9]*$         : Matches DIAB1 at the end, not preceded by a letter
+-- ^DIAB1[0-9]*[^A-Za-z]         : Matches DIAB1 at the start, not followed by a letter
+
+-- If you need to match the cases separately, you can use:
+SELECT 
+    column_name,
+    CASE 
+        WHEN column_name REGEXP '^DIAB1[0-9]*([^A-Za-z]|$)' THEN 'Starts with DIAB1'
+        WHEN column_name REGEXP '[^A-Za-z]DIAB1[0-9]*[^A-Za-z]' THEN 'DIAB1 in middle'
+        WHEN column_name REGEXP '[^A-Za-z]DIAB1[0-9]*$' THEN 'Ends with DIAB1'
+    END AS position
+FROM table_name
+WHERE column_name REGEXP '(^DIAB1[0-9]*([^A-Za-z]|$)|[^A-Za-z]DIAB1[0-9]*[^A-Za-z]|[^A-Za-z]DIAB1[0-9]*$)';
+..................................................................
+..................................................................
+
+df[(df['Nmae'].isin('Bob','David')) & (df['Age']>39 & df['Age']<43) | (df['Salary']>85000 & df['Salary']<93000)]
+
+df[(df['Nmae'].isin('Bob','David')) & (df['Age'].between(39,43)) | (df['Salary'].between(85000,93000))]
+
+Basic pattern matching: Shows how to match exact strings, use case-insensitive matching, and match patterns at the start or end of a string.
+Character classes: Demonstrates how to match digits, non-digits, word characters, non-word characters, whitespace, and non-whitespace characters.
+Quantifiers: Shows how to match specific numbers of occurrences of a pattern.
+Grouping and capturing: Illustrates how to group patterns and capture matched substrings.
+Lookahead and lookbehind: Demonstrates positive and negative lookahead and lookbehind assertions.
+String manipulation: Shows how to replace patterns, extract matches, and split strings using RegExp.
+Practical examples: Includes real-world use cases such as email validation, URL parsing, phone number validation, hashtag extraction, HTML tag removal, password strength validation, number extraction, IPv4 validation, text normalization, and vowel word extraction.
+-- Basic Pattern Matching
+-- Match exact string
+SELECT 'hello world' ~ 'hello' AS match_result;
+
+-- Case-insensitive matching
+SELECT 'Hello World' ~* 'hello' AS match_result;
+
+-- Match at start of string
+SELECT 'hello world' ~ '^hello' AS match_result;
+
+-- Match at end of string
+SELECT 'hello world' ~ 'world$' AS match_result;
+
+-- Match any single character
+SELECT 'hello world' ~ 'h.llo' AS match_result;
+
+-- Match zero or more occurrences
+SELECT 'hello world' ~ 'l*o' AS match_result;
+
+-- Match one or more occurrences
+SELECT 'hello world' ~ 'l+o' AS match_result;
+
+-- Match zero or one occurrence
+SELECT 'hello world' ~ 'hel?lo' AS match_result;
+
+-- Character Classes
+-- Match any digit
+SELECT 'abc123' ~ '[0-9]' AS match_result;
+
+-- Match any non-digit
+SELECT 'abc123' ~ '[^0-9]' AS match_result;
+
+-- Match any word character (alphanumeric or underscore)
+SELECT 'hello_world123' ~ '\w' AS match_result;
+
+-- Match any non-word character
+SELECT 'hello world!' ~ '\W' AS match_result;
+
+-- Match any whitespace character
+SELECT 'hello world' ~ '\s' AS match_result;
+
+-- Match any non-whitespace character
+SELECT 'hello world' ~ '\S' AS match_result;
+
+-- Quantifiers
+-- Match exactly n occurrences
+SELECT 'hello' ~ 'l{2}' AS match_result;
+
+-- Match at least n occurrences
+SELECT 'hello' ~ 'l{1,}' AS match_result;
+
+-- Match between n and m occurrences
+SELECT 'hello' ~ 'l{1,2}' AS match_result;
+
+-- Grouping and Capturing
+-- Grouping
+SELECT 'hello world' ~ '(hello|hi) world' AS match_result;
+
+-- Capturing groups
+SELECT (regexp_matches('hello world', '(hello) (world)'))[1] AS first_word,
+       (regexp_matches('hello world', '(hello) (world)'))[2] AS second_word;
+
+-- Non-capturing group
+SELECT 'hello world' ~ '(?:hello|hi) world' AS match_result;
+
+-- Lookahead and Lookbehind
+-- Positive lookahead
+SELECT 'hello world' ~ 'hello(?= world)' AS match_result;
+
+-- Negative lookahead
+SELECT 'hello universe' ~ 'hello(?! world)' AS match_result;
+
+-- Positive lookbehind
+SELECT 'world hello' ~ '(?<=hello )world' AS match_result;
+
+-- Negative lookbehind
+SELECT 'universe hello' ~ '(?<!world )hello' AS match_result;
+
+-- String Manipulation with RegExp
+-- Replace matching pattern
+SELECT regexp_replace('hello world', 'world', 'universe', 'g') AS result;
+
+-- Extract all matches
+SELECT regexp_matches('hello world hello universe', 'hello', 'g') AS matches;
+
+-- Split string based on pattern
+SELECT regexp_split_to_table('hello,world;hello:universe', '[,;:]') AS parts;
+
+-- Practical Examples
+-- Validate email format
+SELECT 'user@example.com' ~ '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$' AS is_valid_email;
+
+-- Extract domain from URL
+SELECT (regexp_matches('https://www.example.com/page', 'https?://(?:www\.)?([\w.-]+)'))[1] AS domain;
+
+-- Validate phone number format (US)
+SELECT '123-456-7890' ~ '^\d{3}-\d{3}-\d{4}$' AS is_valid_phone;
+
+-- Extract hashtags from text
+SELECT regexp_matches('Check out #OpenAI and #MachineLearning', '#(\w+)', 'g') AS hashtags;
+
+-- Remove HTML tags
+SELECT regexp_replace('<p>Hello <b>world</b></p>', '<[^>]+>', '', 'g') AS clean_text;
+
+-- Validate password strength (at least 8 characters, one uppercase, one lowercase, one digit, one special character)
+SELECT 'Password123!' ~ '^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$' AS is_strong_password;
+
+-- Extract all numbers from a string
+SELECT regexp_matches('The price is $19.99 for 3 items', '\d+(\.\d+)?', 'g') AS numbers;
+
+-- Validate IPv4 address
+SELECT '192.168.0.1' ~ '^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$' AS is_valid_ipv4;
+
+-- Replace multiple spaces with a single space
+SELECT regexp_replace('Hello   world  !', '\s+', ' ', 'g') AS normalized_text;
+
+-- Extract words starting with a vowel
+SELECT regexp_matches('The apple and orange are on the table', '\b[aeiou]\w+', 'gi') AS vowel_words;
+..........................................................................
+..........................................................................
+..........................................................................
+
+
+
+
+
+
+Date & time functions:- 
+
+SELECT NOW();
+
+SELECT CURDATE();
+
+SELECT CURTIME();
+
+SELECT DATE(NOW());
+
+SELECT EXTRACT(YEAR FROM '2023-12-10');
+
+SELECT DATE_ADD(NOW(), INTERVAL 1 DAY);
+
+SELECT DATEDIFF('2023-12-15', '2023-12-05');
+
+SELECT DATE_FORMAT(NOW(), '%M %d, %Y');
+
+
+SELECT CURRENT_DATE() AS current_date, CURRENT_TIME() AS current_time;
+SELECT NOW() AS current_datetime, CURRENT_TIMESTAMP() AS current_timestamp;
+SELECT DATE_ADD(NOW(), INTERVAL 1 DAY) AS tomorrow, DATE_SUB(NOW(), INTERVAL 1 WEEK) AS last_week;
+
+SELECT DATEDIFF('2023-01-01', NOW()) AS days_until_2023, TIMEDIFF('12:00:00', '08:30:00') AS time_difference;
+
+SELECT EXTRACT(YEAR FROM NOW()) AS current_year, EXTRACT(MONTH FROM NOW()) AS current_month;
+
+
+Conversion Functions:-
+
+Logical Functions:- 
+
+SELECT COALESCE(NULL, 'Default') AS result;
+SELECT COALESCE(NULL, NULL, 'Third', 'Fourth');
+
+SELECT IFNULL(null, 'Default');
+SELECT NULLIF(2, 2);
+
+SELECT GREATEST(10, 20, 15, 50);
+
+SELECT LEAST(10, 20, 15, 50);
+
+
+SELECT CASE 
+  WHEN 1 > 2 THEN '1 is greater'
+  WHEN 2 > 1 THEN '2 is greater'
+  ELSE 'None'
+END;
+
+SELECT
+    CASE
+        WHEN age > 18 THEN 'Adult'
+        WHEN age > 12 THEN 'Teenager'
+        ELSE 'Child'
+    END AS age_group
+FROM users;
+
+SELECT IF(1 > 2, 'True', 'False');
+
+
+
+
+
+store Procedure:- 
+....................................
+....................................
+SQL functions are pre-written blocks of code that perform specific operations
+on data within a relational database. They are essential tools for manipulating, 
+analyzing, and transforming data to extract meaningful insights. 
+SQL functions come in various categories, each serving a distinct purpose.
+
+Types of SQL Functions:
+
+Aggregate Functions: Calculate summary statistics over groups of data, such as SUM, AVG, MIN, MAX, and COUNT.
+
+Scalar Functions: Operate on individual values, such as UPPER, LOWER, TRIM, LENGTH, and ROUND.
+
+Date and Time Functions: Handle date and time manipulations, such as DATE, TIME, NOW, CURRENT_DATE, and CURRENT_TIMESTAMP.
+
+String Functions: Perform operations on string data, such as SUBSTRING, CONCAT, REPLACE, and INSTR.
+
+Conditional Functions: Evaluate conditions and return different values based on the outcome, such as IF, CASE, and NULLIF.
+
+User-Defined Functions (UDFs): Custom functions created by users to extend SQL's capabilities.
+
+
+Applications of SQL Functions:
+
+Data Cleaning and Preparation: Cleaning and preparing data for analysis by removing inconsistencies, handling missing values, and converting data types.
+
+Data Summarization and Aggregation: Calculating summary statistics to condense large datasets into meaningful summaries.
+
+Data Manipulation and Transformation: Modifying data based on specific conditions or requirements.
+
+Data Analysis and Exploration: Extracting insights and patterns from data using various statistical and analytical techniques.
+
+Data Visualization and Reporting: Generating reports, graphs, and charts to communicate data insights effectively.
+
+SQL functions play a crucial role in data management and analysis, providing a powerful and flexible toolkit for extracting valuable information from relational databases.
+
+
+
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

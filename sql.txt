@@ -1,0 +1,110 @@
+
+
+**SQL Course Outline**
+
+1. **Introduction**
+   - What is SQL?
+   - Why is SQL important?
+   - Relational database concepts: tables( entity ), rows( tuples of recods), columns( attributes ), keys.
+                       
+2. **Setting Up Your Environment**
+   - Database software choices: MySQL, PostgreSQL, SQLite, SQL Server, Oracle.
+   - Installing a database.
+   - Using database interfaces: Command Line, GUI tools like MySQL Workbench or pgAdmin, online platforms.
+
+
+
+#2025-Feb-14 
+
+Table ( Post )
+
+post_id , title , Description, author_id , platform, created_at, update_at
+
+
+#2025 -Feb - 15 
+DML ( Data Manipulate Language)
+CRUD -> Create , Read, update and delete
+Select , Update and Delete 
+
+Insert -> 
+null or ddd 
+
+0 vs null
+
+
+one -> one 
+many -> many
+one -> many 
+many -> one 
+
+ 
+
+
+
+3. **Basic SQL Queries**
+   - `SELECT`: Retrieving data from a table.
+   - `WHERE`: Filtering records.
+   - `ORDER BY`: Sorting results.
+   - `LIMIT`: Limiting results.
+
+4. **Manipulating Data** DML
+   - `INSERT`: Adding new records.
+   - `UPDATE`: Modifying existing records.
+   - `DELETE`: Removing records.
+   - 'EDIT' : edit
+
+5. **Advanced Selection Queries**
+   - Aggregate functions: `SUM()`, `AVG()`, `COUNT()`, etc.
+   - `GROUP BY`: Grouping results.
+   - `HAVING`: Filter after an aggregation.
+
+6. **Complex SQL Queries**
+   - `JOIN`: Combining tables (INNER, LEFT, RIGHT, FULL).
+   - Aliases.
+   - Subqueries and nested queries.
+
+7. **Database Design and Theory**
+   - Normalization.
+   - Relationships: One-to-One, One-to-Many, Many-to-Many.
+   - Entity-Relationship Diagrams.
+
+8. **Creating & Modifying Structures**
+   - `CREATE`: Making new tables, databases.
+   - `ALTER`: Modifying tables (adding/removing columns, changing data types).
+   - `DROP`: Removing tables, databases.
+   - Data types: VARCHAR, INT, DATE, etc.
+
+9. **Advanced SQL Topics**
+   - Indexes: creating, dropping, benefits of indexing.
+   - Stored procedures and functions.
+   - Triggers.
+   - Views.
+
+10. **Security & Administration**
+   - User roles and permissions.
+   - Backup and restore.
+   - Database migrations.
+
+11. **Optimization & Performance**
+   - Query execution plans.
+   - Analyzing and optimizing slow queries.
+   - Best practices.
+   
+12. **SQL in Application Development**
+   - Connecting to databases from applications.
+   - Using Object-Relational Mapping (ORM) tools.
+
+13. **Recent Trends & Extensions**
+   - NoSQL vs SQL.
+   - JSON support in modern SQL databases.
+   - Database as a Service: AWS RDS, Google Cloud SQL, Azure SQL Database.
+
+14. **Project Work & Case Studies**
+   - E-commerce database.
+   - Library management system.
+   - Blogging platform.
+
+15. **Conclusion and Further Learning**
+   - Certifications.
+   - Advanced database topics (e.g., distributed databases, data warehousing).
+   - Resources for continuous learning.

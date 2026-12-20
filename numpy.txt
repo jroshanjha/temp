@@ -1,0 +1,801 @@
+
+https://www.youtube.com/watch?v=2Lk3y3pzzmg
+
+Best Numpy functions for data science:- 
+https://www.kaggle.com/code/abhayparashar31/best-numpy-functions-for-data-science-50
+
+Numpy Chat Sheet for data analysis in python:-
+https://www.datacamp.com/cheat-sheet/numpy-cheat-sheet-data-analysis-in-python
+
+Numpy tutorial for data science:-
+https://www.analyticsvidhya.com/blog/2020/04/the-ultimate-numpy-tutorial-for-data-science-beginners/
+
+Numpy tutorial for ......
+https://www.dataquest.io/blog/numpy-tutorial-python/
+
+fist step into data science:-
+https://realpython.com/numpy-tutorial/
+
+Numpy: the fundamental tool for data science in python:-
+https://medium.com/@m.franfuentes/numpy-the-fundamental-tool-for-data-science-in-python-fa2b605a3bf9
+
+Numpy  tutorial for data science geeksforgeeks:-
+https://www.geeksforgeeks.org/numpy-tutorial/
+
+Numpy for Data Analysis:-
+https://mydataroad.com/numpy-for-data-analysis-a-comprehensive-guide/
+
+Introduction to Numpy W3Schools:-
+https://www.w3schools.com/python/numpy/numpy_intro.asp
+
+what is Numpy ? 
+
+numpy is the core library for scientific and numerical computing in python. 
+
+It provides high-performace multidimensional array object and tools for working with arrays.
+
+In numpy , dimension are called axis.
+
+One-dimension array;
+arr= [0,1,2,3,4,5]
+
+Two dimension array
+arr = [
+    [0,1,2,3,4],
+    [5,6,7,8,9]
+]
+
+Numpy array vs Python List 
+
+why should be we use Numpy array when we have Python List 
+
+. Fast , Convenient , Less Memory 
+
+import time , sys 
+b = range(1000)
+print(sys.getsizeof(5)* len(b))
+
+c = np.arange(1000)
+print(c.size * c.itemsize)
+
+size = 100000
+L1 = range(size)
+L2 = range(size)
+a1 = np.arange(size)
+a2 = np.arange(size)
+
+t1 = time.time()
+result = [(x+y) for x,y in zip(L1,L2)]
+result = [(x+y) for x,y in zip(L1,L2)]
+
+print(result)
+print((time.time() - start)*1000)
+
+start = time.time()
+result = a1 + a2 
+print((time.time() - start)*1000)
+
+
+a = np.arrary([
+    [1,2],
+    [3,4],
+    [5,6]
+])
+
+a.ndis 
+a.itemsize 
+a.shape 
+
+a = np.arrary([
+    [1,2],
+    [3,4],
+    [5,6]
+],dtype = np.float64)
+a.itemsize
+
+a = np.arrary([
+    [1,2],
+    [3,4],
+    [5,6]
+],dtype = np.complex)
+
+np.zeros((3,4))
+np.ones((3,4))
+l = range(5)
+#np.array(l).reshape(-1,2)
+np.arange(5)
+
+print np.char.add(['tech','it],['solution','academy'])
+print np.char.multiply('tech',3)
+print np.char.center('tech',20,fillchar='-')
+print np.char.capitalize('tech')
+print np.char.title('tech it solution academy')
+print np.char.lower(['tech','solution'])
+print np.char.upper(['tech','it'])
+print np.char.split('Are you ready for learn python and sql for data analaytics')
+np.char.splitlines('hellow\n how are you')
+
+np.char.join([':','-'],['dmy','ymd'])
+np.replace('he is a good dancer','is','was')
+
+.............................................
+.............................................
+
+arr = np.array([1, 2, 3, 4, 5])
+slicing_indexes = (slice(None), slice(1, None)) # get all rows except the first one
+new_arr = arr[slicing_indexes]
+print new_arr
+import matplotlib.pyplot as plt
+plt.plot(new_arr)
+
+
+arr_zeros = np.zeros(5)  # Array of 5 zeros
+arr_ones = np.ones((2, 3))  # 2D array of ones (2 rows, 3 columns)
+arr_empty = np.empty(4)  # Array of uninitialized values
+
+arr_range = np.arange(10)  # Array from 0 to 9
+arr2 = np.arange(0, 10, 2)  # array([0, 2, 4, 6, 8])
+
+arr_linspace = np.linspace(0, 1, 5)  # 5 evenly spaced values between 0 and 1
+arr3 = np.linspace(0, 1, 5)  # array([0.  , 0.25, 0.5 , 0.75, 1.  ])
+
+print(arr.shape)  # Output: (5,)
+print(arr.dtype)  # Output: int32
+
+reshaped_arr = arr1.reshape((1, 5))
+
+arr2 = np.array([6, 7, 8, 9, 10])
+result = arr + arr2  # Element-wise addition
+
+product_arr = arr1 * arr2
+mean_value = np.mean(arr1)
+variance_value = np.var(arr1)
+stddev_value = np.std(arr1)
+max_value = np.amax(arr1)
+min_value = np.amin(arr1)
+sum_of_values = np.sum(arr1)
+# Sort an array in ascending order
+sorted_arr = np.sort(arr1)
+# Find indices that would sort an array
+indices_to_sort = np.argsort(arr1)
+print("Result:\n", result)
+print("\nProduct:\n", product_arr)
+print("\nMean Value:\n", mean_value)
+print("\nVariance Value:\n", variance_value)
+print("\nStandard Deviation Value:\n", stddev_value)
+print("\nMax Value:\n", max_value)
+print("\nMin Value:\n", min_value)
+print("\nSum Of Values:\n", sum_of_values)
+print("\nSorted Array:\n", sorted_arr)
+print("\nIndices To Sort The Array:\n", indices_to_sort)
+
+# Matrix operations
+matrix1 = np.array([[1, 2], [3, 4]])
+matrix2 = np.array([[5, 6], [7, 8]])
+matrix_product = np.dot(matrix1, matrix2)
+frobenius_norm = np.linalg.norm(matrix1 - matrix2) ** 2
+trace = np.trace(matrix1)
+
+# Linear algebra operations
+eigenvalues, eigenvectors = np.linalg.eig(matrix1)
+
+
+np.sin(arr)  # Sine of each element
+np.sqrt(arr)  # Square root of each element
+
+
+arr[0]  # Access first element
+arr[2:4]  # Slice elements from index 2 to 3 (exclusive)
+arr[::2]  # Every other element (step of 2)
+
+
+arr_reshaped = arr.reshape(2, 3)  # Reshape into a 2x3 array
+
+mat1 = np.array([[1, 2], [3, 4]])
+mat2 = np.array([[5, 6], [7, 8]])
+result = np.matmul(mat1, mat2)  # Matrix multiplication
+np.dot(mat1,mat2)
+
+np.linalg.det(mat1)  # Determinant
+np.linalg.inv(mat1)  # Inverse
+
+
+Performing operations on arrays of different shapes:
+arr = np.array([1, 2, 3])
+result = arr * 2  # Broadcasts scalar 2 to each element
+
+Universal Functions (ufuncs):
+Element-wise operations on arrays:
+np.exp(arr)  # Exponential of each element
+np.log(arr)  # Natural logarithm of each element
+
+# Stacking arrays
+stacked_vertical = np.vstack((arr1, arr2))
+stacked_horizontal = np.hstack((arr1, arr2))
+
+# Save and load arrays
+np.save('saved_array.npy', arr1)
+loaded_array = np.load('saved_array.npy')
+
+
+np.transpose(var) , 
+...................................................
+
+Numpy Interview Questions:- 
+
+Q1. What is NumPy?
+A1. NumPy is a Python library used for scientific computing and working with arrays. It provides fast N-dimensional array objects and tools for fast, vectorized operations on arrays.
+
+Q2. How do you create a NumPy array?
+
+A2. You can create a numpy array by passing a list, tuple or other sequence to the np.array() method. For example:
+
+import numpy as np
+arr = np.array([1, 2, 3])
+
+Q3. What are some benefits of NumPy arrays over regular Python lists?
+A3. Key advantages include: faster processing, vectorized operations, broadcasting capabilities, advanced indexing, vast library of array methods, closer mapping to hardware, memory optimization, and more.
+
+Q4. How do you find the dimensions of a NumPy array?
+A4. Use the .shape property on the array. For 2D array it returns (rows, columns).
+
+Q5. How do you convert a multi-dimensional NumPy array into a flat 1D array?
+
+A5. Use the .reshape(-1) or just .flatten() method.
+
+Q6. What is the purpose of np.zeros and np.ones functions in NumPy?
+
+np.zeros(shape) creates an array filled with zeros, and np.ones(shape) creates an array filled with ones, where shape is the desired shape of the array.
+
+Q7. Explain broadcasting in NumPy.
+
+Broadcasting is a mechanism that allows NumPy to perform operations on arrays of different shapes and sizes. It automatically expands smaller arrays to match the shape of larger arrays.
+Broadcasting allows performing operations between arrays of different shapes by automatically "stretching" smaller arrays to match the larger one.
+1) Same Dimension  2) (1 * 3) * (3 * 1)  3) 
+
+Q8. What is the difference between np.dot and np.matmul?
+
+Both perform matrix multiplication, but np.dot is more general and can handle a wider range of matrix multiplication operations, including dot products of vectors, while np.matmul is strictly for matrix multiplication.
+
+Q9. Explain the purpose of the np.linalg module.
+
+The np.linalg module in NumPy provides linear algebra functions, including eigenvalue decomposition, singular value decomposition, solving linear systems, and matrix inversion.
+
+Q10. What is the purpose of the np.random module?
+
+The np.random module provides functions for generating random numbers. It includes various distributions, sampling methods, and functions for generating random arrays.
+
+Q11. How do you save and load NumPy arrays?
+
+Use np.save to save an array to a file and np.load to load an array from a file. For example:
+np.save('my_array.npy', array)
+loaded_array = np.load('my_array.npy')
+
+Q12. How do you create a NumPy array?
+
+You can create arrays from lists, scalar values, functions, built-in functions like zeros and ones, and even other arrays through slicing and reshaping.
+
+Q13. What is the difference between shape and size attributes of an array?
+
+shape is a tuple representing the dimensions of the array (e.g., (3, 4) for a 3x4 matrix). size is the total number of elements in the array (e.g., 12 for the same 3x4 matrix).
+
+Q14. How do you access elements in a NumPy array?
+
+You can use indexing (e.g., arr[0] for the first element) or slicing (e.g., arr[1:3] for elements from index 1 to 2 (excluding 3)).
+
+Q15. What are some advantages of using vectorized operations?
+
+Vectorized operations perform calculations on elements of an array simultaneously, making them significantly faster than loop-based approaches.
+
+Q16. How can you reshape a NumPy array?
+
+You can use the reshape method to change the dimensions of an array.
+
+Q17. What are some common NumPy functions for element-wise operations?
+
+Examples include sin, cos, exp, log, sqrt, and arithmetic operators like +, -, *, /.
+
+Q18. What are some basic linear algebra operations available in NumPy?
+
+NumPy provides functions for matrix multiplication, determinant, inverse, eigenvalue decomposition, and more.
+
+Q19. How can you create custom NumPy functions using ufuncs?
+
+Ufuncs allow defining element-wise operations that can be applied to entire arrays efficiently.
+Explain the difference between structured and unstructured arrays in NumPy.
+
+Structured arrays store data in named fields, while unstructured arrays hold homogeneous data elements.
+How can you handle missing values in NumPy arrays?
+
+You can use the nan value to represent missing data and utilize tools like masking and np.isnan to handle them effectively.
+What are some optimization techniques for using NumPy efficiently?
+
+Utilizing vectorized operations, avoiding loops, choosing appropriate data types, and optimizing memory usage are crucial for efficient NumPy code.
+How can you integrate NumPy with other libraries like pandas or scikit-learn?
+
+NumPy arrays can be seamlessly passed to and manipulated by other data science libraries for further analysis and modeling.
+Remember, these are just examples, and the specific questions you encounter will depend on the role and the interviewer's focus. Be prepared to explain your answers clearly and concisely, showcase your understanding of fundamental concepts, and demonstrate your ability to solve problems using NumPy effectively.
+
+Feel free to ask if you have any specific questions about these topics or need further explanations.
+
+
+
+
+Bard may display inaccurate info, including about people
+
+
+.........................................................................................
+.........................................................................................
+https://www.interviewbit.com/numpy-interview-questions/
+https://www.geeksforgeeks.org/numpy-interview-questions/
+
+What is NumPy? Why should we use it?
+Answer: NumPy (Numerical Python) is a powerful, open-source library in Python used for 
+numerical and scientific computing. 
+It provides support for arrays, matrices, and a variety of mathematical functions 
+to operate on these arrays efficiently. 
+It’s widely used in data science, machine learning, and scientific computing due to 
+its performance and ease of use
+
+How do you create a NumPy array?
+Answer: You can create a NumPy array using several methods
+import numpy as np
+array1 = np.array([1, 2, 3])
+array2 = np.zeros((3, 3))
+array3 = np.ones((2, 2))
+array4 = np.full((2, 2), 7)
+array5 = np.arange(0, 10, 2)
+array6 = np.linspace(0, 1, 5)
+```[^2^][2].
+
+
+What is the difference between vstack() and hstack() in NumPy?
+Answer: vstack() stacks arrays in sequence vertically (row-wise), while hstack() stacks arrays in sequence horizontally (column-wise).
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+np.vstack((a, b))  # Output: array([[1, 2, 3], [4, 5, 6]])
+np.hstack((a, b))  # Output: array([1, 2, 3, 4, 5, 6])
+```[^1^][1].
+
+
+How do you calculate the dot product of two NumPy arrays?
+Answer: You can calculate the dot product using numpy.dot() function or the @ Operator
+
+a = np.array([1, 2])
+b = np.array([3, 4])
+dot_product = np.dot(a, b)  # Output: 11
+dot_product = a @ b         # Output: 11
+```[^2^][2].
+
+What is broadcasting in NumPy?
+Answer: Broadcasting is a method that allows NumPy to perform arithmetic operations 
+on arrays of different shapes. It automatically expands the smaller array to match 
+the shape of the larger array without making unnecessary copies.
+
+a = np.array([1, 2, 3])
+b = np.array([[1], [2], [3]])
+result = a + b  # Output: array([[2, 3, 4], [3, 4, 5], [4, 5, 6]])
+```[^1^][1].
+
+How do you find the shape of a NumPy array?
+Answer: You can find the shape of a NumPy array using the shape attribute
+import numpy as np
+array = np.array([[1, 2, 3], [4, 5, 6]])
+print(array.shape)  # Output: (2, 3)
+
+What is the difference between np.vstack() and np.hstack()?
+Answer: np.vstack() stacks arrays in sequence vertically (row-wise), while np.hstack() stacks arrays in sequence horizontally (column-wise).
+
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+np.vstack((a, b))  # Output: array([[1, 2, 3], [4, 5, 6]])
+np.hstack((a, b))  # Output: array([1, 2, 3, 4, 5, 6])
+
+How do you perform element-wise multiplication of two NumPy arrays?
+Answer: You can perform element-wise multiplication using the * operator.
+
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+result = a * b  # Output: array([4, 10, 18])
+
+What is broadcasting in NumPy?
+Answer: Broadcasting is a method that allows NumPy to perform arithmetic operations on arrays of different shapes. It automatically expands the smaller array to match the shape of the larger array without making unnecessary copies.
+a = np.array([1, 2, 3])
+b = np.array([[1], [2], [3]])
+result = a + b  # Output: array([[2, 3, 4], [3, 4, 5], [4, 5, 6]])
+
+How do you calculate the inverse of a matrix in NumPy?
+Answer: You can calculate the inverse of a matrix using the numpy.linalg.inv() function
+matrix = np.array([[1, 2], [3, 4]])
+inverse_matrix = np.linalg.inv(matrix)
+print(inverse_matrix)
+# Output: array([[-2. ,  1. ],
+#                [ 1.5, -0.5]])
+
+What is the difference between np.array_split() and np.split()?
+Answer: np.array_split() allows you to split an array into unequal sub-arrays, while np.split() requires the sub-arrays to be of equal size.
+
+array = np.array([1, 2, 3, 4, 5, 6])
+np.array_split(array, 4)  # Output: [array([1, 2]), array([3, 4]), array([5]), array([6])]
+np.split(array, 3)        # Output: [array([1, 2]), array([3, 4]), array([5, 6])]
+
+How do you flatten a NumPy array?
+Answer: You can flatten a NumPy array using the flatten() method or the ravel() function.
+array = np.array([[1, 2, 3], [4, 5, 6]])
+flat_array = array.flatten()
+print(flat_array)  # Output: array([1, 2, 3, 4, 5, 6])
+
+What is the purpose of the np.where() function?
+Answer: The np.where() function is used to return elements chosen from x or y depending on a condition.
+array = np.array([1, 2, 3, 4, 5])
+result = np.where(array > 3, array, -1)
+print(result)  # Output: array([-1, -1, -1,  4,  5])
+
+
+How do you generate random numbers in NumPy?
+Answer: You can generate random numbers using the numpy.random module
+random_array = np.random.rand(3,3)  # Generate a 3x3 array of random numbers between 0 and 1
+print(random_array)
+
+What is the difference between np.zeros() and np.empty()?
+Answer: np.zeros() creates an array filled with zeros, while np.empty() creates an array without initializing its entries (the entries will be whatever values were already in memory).
+zeros_array = np.zeros((2, 2))
+empty_array = np.empty((2, 2))
+print(zeros_array)
+# Output: array([[0., 0.],
+#                [0., 0.]])
+print(empty_array)
+# Output: array([[1.28822975e-231, 1.28822975e-231],
+#                [1.28822975e-231, 1.28822975e-231]])
+
+
+..............................................................
+..............................................................
+
+Q: What is NumPy and why is it used?
+A: NumPy is a fundamental Python library for numerical computing. It's used for efficient array operations, mathematical functions, and working with large, multi-dimensional arrays and matrices.
+
+Q: How do you create a NumPy array?
+A: You can create a NumPy array using np.array(), np.zeros(), np.ones(), np.arange(), or np.linspace(). For example:
+import numpy as np
+arr = np.array([1, 2, 3, 4, 5])
+
+What's the difference between a Python list and a NumPy array?
+A: NumPy arrays are homogeneous (all elements must be of the same type) and more memory-efficient. They also support vectorized operations, making them much faster for numerical computations.
+
+How do you reshape a NumPy array?
+A: Use the reshape() method or function. For example:
+import numpy as np
+arr = np.array([1, 2, 3, 4, 5,8])
+arr = arr.reshape(2, 3)
+
+ What is broadcasting in NumPy?
+A: Broadcasting is a mechanism that allows NumPy to perform operations on arrays of different shapes. It automatically replicates smaller arrays across the larger array so that they have compatible shapes.
+
+How do you perform element-wise operations on NumPy arrays?
+A: NumPy overloads arithmetic operators to perform element-wise operations. For example:
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+c = a + b  # element-wise addition
+
+What is the purpose of np.vectorize()?
+A: np.vectorize() is used to create a vectorized function that can operate on NumPy arrays. It converts a scalar function to a function that can handle arrays as input.
+
+Q: How do you find the indices of maximum and minimum values in a NumPy array?
+A: Use argmax() and argmin() methods:
+arr = np.array([3, 1, 4, 1, 5, 9, 2])
+max_index = arr.argmax()
+min_index = arr.argmin()
+
+ What's the difference between np.zeros() and np.empty()?
+A: np.zeros() creates an array filled with zeros, while np.empty() creates an array without initializing the entries. np.empty() is faster but may contain arbitrary values.
+
+How do you compute the mean, median, and standard deviation of a NumPy array?
+A: Use np.mean(), np.median(), and np.std():
+arr = np.array([1, 2, 3, 4, 5])
+mean = np.mean(arr)
+median = np.median(arr)
+std_dev = np.std(arr)
+
+How do you select elements from a NumPy array based on conditions?
+A: Use boolean indexing. For example:
+import numpy as np
+arr = np.array([1, 2, 3, 4, 5])
+selected = arr[arr > 2]  # Returns [3, 4, 5]
+
+What is the difference between a shallow copy and deep copy in NumPy?
+A: A shallow copy creates a new array object but shares the same data, while a deep copy creates a new array object with a copy of the data. Use arr.view() for shallow copy and arr.copy() for deep copy.
+
+How do you stack two arrays vertically and horizontally?
+A: Use np.vstack() for vertical stacking and np.hstack() for horizontal stacking:
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+vertical = np.vstack((a, b))
+horizontal = np.hstack((a, b))
+
+What is the purpose of np.einsum()?
+A: np.einsum() is used for efficient computation of multilinear expressions (tensor contractions) and many other array operations. It provides a concise way to express complex array operations.
+
+How do you compute the dot product of two arrays?
+A: Use np.dot() or the @ operator:
+a = np.array([1, 2, 3])
+b = np.array([4, 5, 6])
+dot_product = np.dot(a, b)  # or a @ b
+
+What is the difference between np.array() and np.asarray()?
+A: np.array() always creates a new array, 
+while np.asarray() creates a view if the input is already a NumPy array with the same dtype. np.asarray() is more efficient when working with existing arrays.
+
+How do you add a new axis to an array?
+A: Use np.newaxis or None as an index:
+arr = np.array([1, 2, 3])
+new_arr = arr[:, np.newaxis]  # or arr[:, None]
+
+ What is the purpose of np.where()?
+A: np.where() is used for conditional element selection or replacement. It can be used to replace values based on a condition:
+
+arr = np.array([1, 2, 3, 4, 5])
+result = np.where(arr > 2, arr, 0)  # Returns [0, 0, 3, 4, 5]
+
+How do you compute the inverse of a matrix using NumPy?
+A: Use np.linalg.inv()
+matrix = np.array([[1, 2], [3, 4]])
+inverse = np.linalg.inv(matrix)
+
+What is the difference between np.sum() and np.cumsum()?
+A: np.sum() computes the sum of all elements in an array, while np.cumsum() computes the cumulative sum along a specified axis:
+arr = np.array([1, 2, 3, 4])
+total_sum = np.sum(arr)  # Returns 10
+cumulative_sum = np.cumsum(arr)  # Returns [1, 3, 6, 10]
+
+......................................................................
+......................................................................
+
+What is NumPy?
+Answer:
+NumPy (Numerical Python) is a powerful Python library for numerical computations. 
+It provides support for large, multi-dimensional arrays and matrices, 
+along with a collection of mathematical functions to operate on these arrays.
+It is widely used in data analysis, machine learning, and scientific computing.
+
+How do you create a NumPy array?
+Answer:
+You can create a NumPy array using the numpy.array() function:
+import numpy as np
+arr = np.array([1, 2, 3, 4, 5])
+print(arr)
+
+What is the difference between a Python list and a NumPy array?
+Answer:
+
+Efficiency: NumPy arrays are more efficient for numerical computations as they store data in contiguous memory, making operations faster.
+Type: NumPy arrays are homogenous, meaning they can store only one type of data (integers, floats, etc.), while Python lists can store multiple data types.
+Functionality: NumPy arrays come with built-in vectorized operations, whereas Python lists require loops for element-wise operations.
+
+How do you create an array of zeros, ones, or a range of values in NumPy?
+
+np.zeros((2,3)), np.ones((2,2)), np.range(1,11,1)
+
+What is the shape and how do you find the shape of a NumPy array?
+Answer:
+The shape of an array is a tuple of integers representing the size of the array in each dimension.
+
+arr.shape , reshape(2,3)
+
+How do you find the data type of a NumPy array?
+Answer:
+You can check the data type of the elements in a NumPy array using the dtype attribute:
+arr.dtype
+
+
+What are broadcasting and vectorization in NumPy?
+Answer:
+
+Broadcasting: Refers to NumPy's ability to perform operations on arrays of different shapes. NumPy automatically expands arrays so that they have compatible shapes for element-wise operations. Example:
+arr = np.array([1, 2, 3])
+print(arr + 10)  # Output: [11, 12, 13]
+Vectorization: Refers to the ability of NumPy to apply operations to whole arrays without the need for explicit loops. It speeds up calculations by using compiled C or Fortran code under the hood.
+
+How do you perform element-wise operations in NumPy?
+Answer:
+Element-wise operations in NumPy can be done directly using operators:
+arr1 = np.array([1, 2, 3])
+arr2 = np.array([4, 5, 6])
+print(arr1 + arr2)  # Output: [5, 7, 9]
+print(arr1 * arr2)  # Output: [4, 10, 18]
+
+
+How can you concatenate or stack arrays in NumPy?
+Answer:
+You can concatenate or stack arrays using functions like np.concatenate(), np.hstack() (horizontal stack), or np.vstack() (vertical stack):
+arr1 = np.array([[1, 2], [3, 4]])
+arr2 = np.array([[5, 6]])
+
+# Concatenating along axis 0
+print(np.concatenate((arr1, arr2), axis=0))  # Vertical concatenation
+
+# Horizontal stacking
+print(np.hstack((arr1, arr2.T)))  # Output: [[1, 2, 5], [3, 4, 6]]
+
+How do you perform matrix multiplication in NumPy?
+Answer:
+You can perform matrix multiplication using the np.dot() function or the @ operator:
+mat1 = np.array([[1, 2], [3, 4]])
+mat2 = np.array([[5, 6], [7, 8]])
+
+# Using dot()
+result = np.dot(mat1, mat2)
+
+# Using @ operator
+result = mat1 @ mat2
+
+How do you compute the mean, median, or standard deviation of an array?
+Answer:
+NumPy provides several statistical functions:
+np.mean(arr), np.median(arr), np.std(arr), np.var(arr)
+
+How do you handle missing values in NumPy?
+Answer:
+You can use np.nan to represent missing values and handle them with functions like np.isnan() or np.nanmean():
+arr = np.array([1, 2, np.nan, 4])
+
+# Check for NaN
+print(np.isnan(arr))  # Output: [False, True, False, False]
+
+# Calculate mean ignoring NaN
+mean = np.nanmean(arr)
+
+What is slicing in NumPy arrays?
+Answer:
+Slicing in NumPy arrays allows you to select a subset of elements from an array:
+arr = np.array([1, 2, 3, 4, 5])
+sliced_arr = arr[1:4]  # Output: [2, 3, 4]
+
+How do you sort an array in NumPy?
+Answer:
+You can sort a NumPy array using np.sort():
+arr = np.array([3, 1, 2])
+sorted_arr = np.sort(arr)  # Output: [1, 2, 3]
+
+
+Explain the difference between np.copy() and assigning an array.
+Answer:
+If you assign an array to another variable, both variables will point to the same array (shallow copy). Modifying one will affect the other. To create an actual copy (deep copy), you use np.copy():
+arr = np.array([1, 2, 3])
+arr_copy = arr.copy()
+
+How do you generate random numbers using NumPy?
+Answer:
+NumPy provides a module np.random for generating random numbers:
+rand_arr = np.random.rand(3)  # Random floats between 0 and 1
+randint_arr = np.random.randint(1, 10, 5)  # 5 random integers between 1 and 9
+
+What is NumPy and why is it useful?
+Answer:
+NumPy is a Python library used for scientific computing. It provides support for large, multi-dimensional arrays and matrices, along with mathematical functions to perform various computations. It is efficient due to its use of continuous memory blocks and is used extensively for data manipulation and numerical analysis.
+
+How do you create a NumPy array from a list or tuple?
+Answer:
+You can create a NumPy array using the np.array() function:
+
+What is the difference between a view and a copy in NumPy?
+Answer:
+
+View: A view is a shallow copy of an array. If you modify the view, the original array will also be affected.
+Copy: A deep copy is created using np.copy(). Modifications to the copy do not affect the original array. Example:
+
+arr = np.array([1, 2, 3])
+view_arr = arr.view()
+copy_arr = arr.copy()
+
+
+How can you concatenate arrays in NumPy?
+Answer:
+You can concatenate arrays using np.concatenate() for general cases, or np.hstack() and np.vstack() for horizontal and vertical stacking respectively:
+
+arr1 = np.array([1, 2])
+arr2 = np.array([3, 4])
+concatenated = np.concatenate((arr1, arr2))  # Output: [1, 2, 3, 4]
+
+Explain broadcasting in NumPy.
+Answer:
+Broadcasting allows NumPy to perform operations on arrays of different shapes. It expands the smaller array so that both arrays have compatible shapes for element-wise operations without the need for explicit looping.
+arr = np.array([1, 2, 3])
+print(arr + 10)  # Broadcasts scalar 10 to all elements
+
+How do you perform element-wise arithmetic operations in NumPy?
+Answer:
+NumPy supports element-wise operations using standard operators:
+arr1 = np.array([1, 2, 3])
+arr2 = np.array([4, 5, 6])
+print(arr1 + arr2)  # Output: [5, 7, 9]
+print(arr1 * arr2)  # Output: [4, 10, 18]
+
+
+How do you find the shape and size of a NumPy array?
+Answer:
+
+Shape: The shape attribute gives the dimensions of the array.
+Size: The size attribute gives the total number of elements in the array.
+arr = np.array([[1, 2], [3, 4]])
+print(arr.shape)  # Output: (2, 2)
+print(arr.size)   # Output: 4
+
+
+What is the difference between np.dot() and np.multiply()?
+Answer:
+
+np.dot(): Performs matrix multiplication.
+np.multiply(): Performs element-wise multiplication.
+arr1 = np.array([[1, 2], [3, 4]])
+arr2 = np.array([[5, 6], [7, 8]])
+
+dot_product = np.dot(arr1, arr2)  # Matrix multiplication
+elementwise_product = np.multiply(arr1, arr2)  # Element-wise multiplication
+
+How do you find the mean, median, and standard deviation in a NumPy array?
+Answer:
+You can use the built-in NumPy functions:
+arr = np.array([1, 2, 3, 4, 5])
+mean_val = np.mean(arr)
+median_val = np.median(arr)
+std_val = np.std(arr)
+
+
+What is a masked array in NumPy?
+Answer:
+A masked array is an array that may have missing or invalid entries. NumPy provides np.ma for working with masked arrays. For example:
+import numpy.ma as ma
+arr = ma.array([1, 2, 3, 4], mask=[0, 1, 0, 0])
+
+How can you flatten a multi-dimensional array?
+Answer:
+Use the flatten() or ravel() method:
+arr = np.array([[1, 2], [3, 4]])
+flattened_arr = arr.flatten()  # Output: [1, 2, 3, 4]
+
+How do you sort a NumPy array?
+Answer:
+Use the np.sort() function to sort an array:
+arr = np.array([3, 1, 2])
+sorted_arr = np.sort(arr)  # Output: [1, 2, 3]
+
+How do you handle missing or NaN values in NumPy?
+Answer:
+NumPy provides np.nan to represent missing values and functions like np.isnan() to handle them:
+arr = np.array([1, np.nan, 3, 4])
+clean_arr = arr[~np.isnan(arr)]  # Remove NaNs
+mean = np.nanmean(arr)  # Mean ignoring NaNs
+
+What is NumPy's np.linalg module used for?
+Answer:
+The np.linalg module is used for linear algebra operations like matrix inversion, eigenvalues, and solving linear systems:
+mat = np.array([[1, 2], [3, 4]])
+inverse = np.linalg.inv(mat)  # Find inverse of a matrix
+
+Explain how to save and load a NumPy array.
+Answer:
+
+Save: Use np.save() to save a NumPy array to a file.
+Load: Use np.load() to load the saved array.
+arr = np.array([1, 2, 3, 4])
+np.save('array_file.npy', arr)
+loaded_arr = np.load('array_file.npy')
+
+How do you compute the cumulative sum and cumulative product of an array?
+Answer:
+You can use np.cumsum() and np.cumprod() for cumulative sum and product respectively:
+arr = np.array([1, 2, 3])
+cumsum_arr = np.cumsum(arr)  # Output: [1, 3, 6]
+cumprod_arr = np.cumprod(arr)  # Output: [1, 2, 6]
+
+How do you generate random numbers in NumPy?
+Answer: np.rand()
+
+How do you handle circular imports in Python?
+Answer:
+Circular imports occur when two modules try to import each other. You can handle this by:
+
+Using import statements within functions to delay the import.
+Refactoring code to avoid circular dependencies.
+.....................

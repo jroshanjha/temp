@@ -1,0 +1,63 @@
+what is pandas ? 
+
+Pandas is a tool for data processing which helps in data analysis 
+
+It provides functions and methods to efficiently manipulate large datasets 
+
+Series ( one-dimension arrray)
+dataFrame ( two-dimension array)
+
+series is a one-dimensional array with labels.it can contain any data type including integers,strings,floats,python objects and more.
+
+dataFrame is a two-dimension data structure with labels. we can use labels to locate data.
+
+import pandas as pd
+
+df = pd.DataFrame([[1, 2], [3, 4]], columns=['a', 'b'], index=['row1', 'row2'])
+
+# Select row 'row1'
+df.loc['row1']
+
+# Select column 'b' 
+df.loc[:, 'b']
+
+# Select row 'row1' and column 'b'
+df.loc['row1', 'b']
+
+pip install openpyxl 
+
+pd.read_excel('ESD.xlsx')
+
+data['col name'].duplicated().sum()
+
+data.drop_duplicates('col name')
+
+data.replace(np.nan,'30000')
+data['col'] = data['col'].replace(np.nan,'30000')
+# fillna function
+data.fillna(value='30000',inplace=True)
+
+#After find mean repalce null value with mean value 
+
+data['col'] = data['col'].replace(np.nan,'mean value')
+
+data['col].mean()
+
+data.fillna(method='bfill') / 'ffill
+
+
+Create New column with Conditions:- 
+data.loc[(df['col %'] == 0),'GetBonus'] = 'no bonus' 
+data.loc[(df['col %'] > 0),'GetBonus'] = 'no bonus' 
+
+.str.capitalize()
+
+def extract(val):
+    return val[0:3]
+
+data['new col'] = data[col].map(extract)
+
+data.groupby(['col','col']).agg({'col':'count','col':'min})
+
+
+

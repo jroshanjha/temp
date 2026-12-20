@@ -1,0 +1,109 @@
+
+
+How to Learn a Python Programming Language 
+
+for Data Analysis or Data Science??
+
+
+1. Understanding the Basic👍
+
+Introduction📍 What is Python and why Python......?
+
+Know why you're learning Python and what you can do with it.
+
+Setup & Installation📍
+Install Python and a suitable IDE (e.g., Jupiter Notepad, VS Code).
+
+Basics📍
+Variables, data types, input-output, and basic operations.
+
+Control Structures📍
+Loops (`for`, `while`) and conditionals (`if`, `elif`, `else`).
+
+2. Diving Deeper👍
+
+Functions📍
+Define functions, arguments, return values, and lambda functions.
+
+Data Structures📍
+
+Lists, tuples, sets, dictionaries, and their operations.
+
+File Handling📍
+Read, write, and manipulate files.
+
+Modules and Packages📍
+Understand the importance of modules, learn how to import them, and create your own.
+
+3. Object-Oriented Programming (OOP)👍
+
+Classes & Objects📍
+Understand how classes and objects work, and how to create them and print properties or method value.
+
+Inheritance📍
+Learn about parent and child classes to how class inheritance 
+
+Polymorphism & Encapsulation📍
+Learn about the concepts and understand their Applications and how to method overloading and overriding works.
+
+4. Intermediate Concepts👍
+
+ Errors & Exception Handling📍
+ `try`, `except`, `finally`, and creating custom exceptions.
+
+ Iterators & Generators📍
+Understand the difference between them and their applications.
+
+List Comprehensions📍
+Create more concise and readable lists.
+
+
+5. Libraries and Frameworks👍
+
+Data Analysis**: Pandas, Numpy, Matplotlib, seaborn, scipy & plotly
+
+
+
+
+
+
+
+
+
+
+
+
+Depending on your interest:
+Web Development**: Flask, Django
+
+Data Analysis**: Pandas, Numpy, Matplotlib, seaborn
+
+Machine Learning**: scikit-learn, TensorFlow, PyTorch
+
+Automation**: Selenium, PyAutoGUI
+
+
+6.Building Projects👍
+
+Start with simple projects ,Here are some ideas:
+Todo-list, Calculator, or a simple blog for beginners.
+
+Web scraper, Chat application, or E-commerce website for intermediates.
+
+Machine learning model for image recognition, or a full-fledged web application with a database for advanced learners.
+
+7. Staying Updated & Networking👍
+Read Blogs, articles, and books about Python and its new features.
+
+Community🥰 Join Python communities like Stack Overflow, Reddit's r/Python, or local Python meetup groups.
+Contribute Engage in open-source projects, or contribute to Python libraries on GitHub.
+
+8.Practice👍
+ Use platforms like LeetCode, HackerRank, or CodeWars to practice coding challenges.
+ Engage in hackathons or coding competitions.
+
+
+input('enter a number')
+
+print( num + 6 )  # input funciton by default string accept.
+

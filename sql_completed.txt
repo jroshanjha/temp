@@ -1,0 +1,66 @@
+What is SQL?
+
+Why is SQL important?
+
+what is different between if exists or if not exists ?
+
+which is best database server between mysql or sql server ?
+
+what is difference between truncate and drop command ?
+
+what is alter command ? 
+
+alter command modify your database table strucute schema 
+
+rename , add , drop 
+
+unique value exit in unique column name but 0 may or may not exits
+
+
+
+1. **Introduction to Python for Data Analysis:**
+   - Basics of Python programming language.
+   - Overview of key data structures: lists, 
+     dictionaries, tuples, and sets.
+
+2. **NumPy:**
+   - Introduction to NumPy, a powerful library 
+     for numerical computing.
+   - Working with arrays and matrices.
+   - Basic mathematical operations on arrays.
+
+3. **Pandas:**
+   - Data manipulation and analysis using Pandas.
+   - Reading and writing data from/to different 
+     file formats (CSV, Excel, SQL).
+   - Data cleaning, filtering, and handling missing values.
+
+4. **Data Visualization with Matplotlib and Seaborn:**
+   - Creating various types of plots: line plots, 
+  catter plots, histograms , bar charts , boxplot
+      bar plots, histograms, etc.
+   - Customizing plots for better visualization.
+   - Introduction to Seaborn for statistical data visualization.
+
+5. **Data Cleaning and Preprocessing:**
+   - Dealing with duplicate data.
+   - Handling missing values through imputation or removal.
+   - Data normalization and standardization.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
